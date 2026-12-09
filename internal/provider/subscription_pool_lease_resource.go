@@ -284,5 +284,8 @@ func (r *subscriptionPoolLeaseResource) ImportState(ctx context.Context, req res
 }
 
 func truncateString(s string, maxLength int) string {
-	return s[:maxLength]
+    if len(s) <= maxLength {
+        return s
+    }
+    return s[:maxLength]
 }
